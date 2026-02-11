@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    { "source": "/privacy", "destination": "/privacy.md" },
+    { "source": "/terms", "destination": "/terms.md" },
+    { "source": "/ai", "destination": "/ai-policy.md" },
+    { "source": "/contracts", "destination": "/contracts-policy.md" },
+    { "source": "/account/delete", "destination": "/account-deletion.md" },
+    { "source": "/account-deletion", "destination": "/account-deletion.md" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}

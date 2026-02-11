@@ -1,0 +1,38 @@
+{
+  "name": "uber-job-platform",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "worker": "pnpm --filter @uber-job/worker-app",
+    "employer": "pnpm --filter @uber-job/employer-app",
+    "shared": "pnpm --filter @uber-job/shared-types",
+    "lint:all": "pnpm --filter @uber-job/worker-app lint && pnpm --filter @uber-job/employer-app lint",
+    "typecheck:all": "pnpm --filter @uber-job/worker-app lint:types && pnpm --filter @uber-job/employer-app lint:types",
+    "smoke": "pnpm typecheck:all && pnpm lint:all",
+    "release:check": "pnpm smoke && echo '✅ Release-Ready'",
+
+    "build:worker:ios:staging": "cd apps/worker-app && eas build --platform ios --profile staging --non-interactive",
+    "build:worker:ios:prod": "cd apps/worker-app && eas build --platform ios --profile production --non-interactive",
+    "build:worker:android:staging": "cd apps/worker-app && eas build --platform android --profile staging --non-interactive",
+    "build:worker:android:prod": "cd apps/worker-app && eas build --platform android --profile production --non-interactive",
+
+    "build:employer:ios:staging": "cd apps/employer-app && eas build --platform ios --profile staging --non-interactive",
+    "build:employer:ios:prod": "cd apps/employer-app && eas build --platform ios --profile production --non-interactive",
+    "build:employer:android:staging": "cd apps/employer-app && eas build --platform android --profile staging --non-interactive",
+    "build:employer:android:prod": "cd apps/employer-app && eas build --platform android --profile production --non-interactive",
+
+    "build:all:staging": "pnpm build:worker:ios:staging && pnpm build:worker:android:staging && pnpm build:employer:ios:staging && pnpm build:employer:android:staging",
+    "build:all:prod": "pnpm build:worker:ios:prod && pnpm build:worker:android:prod && pnpm build:employer:ios:prod && pnpm build:employer:android:prod",
+
+    "submit:worker:ios": "cd apps/worker-app && eas submit --platform ios --profile production",
+    "submit:worker:android": "cd apps/worker-app && eas submit --platform android --profile production",
+    "submit:employer:ios": "cd apps/employer-app && eas submit --platform ios --profile production",
+    "submit:employer:android": "cd apps/employer-app && eas submit --platform android --profile production",
+
+    "smoke:e2e:prep": "node scripts/smoke-e2e-prep.js"
+  },
+  "engines": {
+    "node": ">=18",
+    "pnpm": ">=8"
+  }
+}
